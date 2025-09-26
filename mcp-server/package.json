@@ -1,0 +1,11 @@
+{
+  "name": "mcp-style-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^6.8.0",
+    "ws": "^8.18.0",
+    "ajv": "^8.17.1"
+  }
+}

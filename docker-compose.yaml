@@ -1,0 +1,40 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: demo-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  seed:
+    build: ./db
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/demo
+    depends_on:
+      - mongo
+
+  rest:
+    build: ./rest-api
+    container_name: demo-rest
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/demo
+      - PORT=3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      - mongo
+
+  mcp:
+    build: ./mcp-server
+    container_name: demo-mcp
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/demo
+      - PORT=4000
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
